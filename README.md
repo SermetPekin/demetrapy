@@ -244,6 +244,13 @@ From the dashboard you can:
 Ready-to-upload files are available in the
 [dashboard example directory](https://github.com/SermetPekin/demetrapy/blob/main/examples/dashboard/README.md).
 
+## Citation
+
+If you use `demetrapy` in your work, please cite:
+
+> Pekin, S. (2026). *demetrapy: Seasonal adjustment with JDemetra+ from Python*
+> [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23326846
+
 ## Documentation
 
 - [Read the documentation](https://demetrapy.readthedocs.io/en/latest/)
@@ -264,4 +271,6 @@ If you're exploring other ways to interact with JDemetra, consider these officia
 
 - For R users: Check out [rjdemetra](https://github.com/rjdverse/rjdemetra), the official R interface for JDemetra.
 - For CLI recalculations: [JWSACruncher](https://github.com/jdemetra/jwsacruncher) is the official command-line tool to re-calculate existing Demetra workspaces.
+
+
 

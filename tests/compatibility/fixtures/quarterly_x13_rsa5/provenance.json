@@ -1,6 +1,6 @@
 {
   "source_application": "JDemetra+",
-  "source_application_version": null,
+  "source_application_version": "2.2.6",
   "method": "X13",
   "specification": "RSA5",
   "frequency": "Quarterly",
@@ -9,5 +9,5 @@
   "export": "demetra_expected.csv",
   "history_periods": 80,
   "forecast_periods": 4,
-  "notes": "Reference exported independently from the JDemetra+ desktop application. Record the JDemetra+ version when known."
+  "notes": "Reference exported independently from the JDemetra+ desktop application. The author confirms that GUI version 2.2.6 produced the reference export."
 }
