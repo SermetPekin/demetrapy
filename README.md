@@ -265,6 +265,11 @@ Or install it as a Claude Code plugin:
 /plugin install demetrapy@demetrapy
 ```
 
+For tools without skill support, point the model at
+[llms.txt](https://demetrapy.readthedocs.io/en/latest/llms.txt) or the complete
+[llms-full.txt](https://demetrapy.readthedocs.io/en/latest/llms-full.txt), both
+generated from the skill when the documentation is built.
+
 The skill source is in
 [src/demetrapy/skills/demetrapy](https://github.com/SermetPekin/demetrapy/blob/main/src/demetrapy/skills/demetrapy/SKILL.md).
 
