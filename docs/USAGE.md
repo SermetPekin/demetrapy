@@ -24,8 +24,9 @@ Windows and offline installations are covered in
 Use a regular, increasing `DatetimeIndex`. Frequency is inferred from dates.
 
 ```python
-from demetrapy import TramoSeatsConfig, adjust_dataframe
+from demetrapy import TramoSeatsConfig, adjust_dataframe, load_monthly_emissions
 
+data = load_monthly_emissions()  # or your own DataFrame
 config = TramoSeatsConfig(
     spec="RSAfull",
     preprocessing={"automodel": {"enabled": True}},
@@ -99,10 +100,10 @@ results, it is shown as the original-to-trend ratio. Report generation requires
 ARIMA model:
 
 ```python
-sales = result.for_series("sales")
-print(sales.arima_model.notation)
-print(sales.diagnostics)
-print(sales.messages)
+power = result.for_series("power")
+print(power.arima_model.notation)
+print(power.diagnostics)
+print(power.messages)
 ```
 
 ## User-Defined Calendar Variables
@@ -113,6 +114,12 @@ observation dates, but it may start earlier, end later, and contain unused
 columns.
 
 ```python
+from demetrapy import load_emissions_with_calendars
+
+calendars = load_emissions_with_calendars()
+observations = calendars.observations
+calendar_pool = calendars.calendar_pool
+
 mapping = {
     1: [1, 2, 3],
     "transport": ["working_days", "holiday_days", "mobility_index"],
@@ -155,8 +162,21 @@ Plot candidates from `compare_adjustments()` with their differences from the
 first candidate:
 
 ```python
-from demetrapy import plot_comparison
+from demetrapy import (
+    TramoSeatsConfig,
+    X13Config,
+    compare_adjustments,
+    load_monthly_retail,
+    plot_comparison,
+)
 
+comparison = compare_adjustments(
+    load_monthly_retail()[["sales"]],
+    candidates={
+        "x13-rsa4": X13Config(spec="RSA4"),
+        "tramoseats-rsafull": TramoSeatsConfig(spec="RSAfull"),
+    },
+)
 figure = plot_comparison(comparison, "sales", component="seasonally_adjusted")
 figure.savefig("method_comparison.png", dpi=150)
 ```

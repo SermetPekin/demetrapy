@@ -109,6 +109,13 @@ Calendar variables live in a separate DataFrame. A mapping selects which pool
 columns enter each target's model. Extra pool columns are allowed.
 
 ```python
+from demetrapy import TramoSeatsConfig, adjust_dataframe, load_emissions_with_calendars
+
+calendars = load_emissions_with_calendars()
+observations = calendars.observations          # 10 target series
+calendar_variables = calendars.calendar_pool   # 8 candidate regressors
+config = TramoSeatsConfig(spec="RSAfull")
+
 result = adjust_dataframe(
     observations,
     calendar_pool=calendar_variables,
