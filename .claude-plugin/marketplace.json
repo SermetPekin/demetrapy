@@ -11,7 +11,7 @@
       "name": "demetrapy",
       "source": "./src/demetrapy",
       "description": "Teaches AI agents to seasonally adjust time series with demetrapy (JDemetra+ TRAMO/SEATS and X13) from pandas, CSV, or the command line.",
-      "version": "0.3.10",
+      "version": "0.3.11",
       "author": {
         "name": "Sermet Pekin"
       },
