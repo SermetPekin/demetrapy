@@ -26,7 +26,8 @@ def _parser() -> argparse.ArgumentParser:
         description="Seasonally adjust a regular CSV series with JDemetra+ core.",
         epilog=(
             "Other commands: 'demetrapy check', 'demetrapy validate CONFIG', and "
-            "'demetrapy init-config --method {x13,tramoseats}'."
+            "'demetrapy init-config --method {x13,tramoseats}', and "
+            "'demetrapy skill install' (AI agent skill)."
         ),
     )
     parser.add_argument(
@@ -115,6 +116,70 @@ def _run_init_config(argv: Sequence[str]) -> int:
     return 0
 
 
+SKILL_NAME = "demetrapy"
+
+
+def _skill_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="demetrapy skill",
+        description=(
+            "Install the bundled demetrapy Agent Skill (SKILL.md) so AI coding "
+            "agents such as Claude Code know how to use demetrapy."
+        ),
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    install = commands.add_parser("install", help="copy the skill into a skills directory")
+    location = install.add_mutually_exclusive_group()
+    location.add_argument(
+        "--project",
+        action="store_true",
+        help="install into ./.claude/skills (this project only)",
+    )
+    location.add_argument(
+        "--target",
+        type=Path,
+        help="skills directory to install into (default: ~/.claude/skills)",
+    )
+    install.add_argument("--force", action="store_true", help="overwrite an existing skill")
+    commands.add_parser("path", help="print the location of the bundled skill")
+    return parser
+
+
+def _bundled_skill():
+    from importlib.resources import files
+
+    return files("demetrapy") / "skills" / SKILL_NAME
+
+
+def _run_skill(argv: Sequence[str]) -> int:
+    args = _skill_parser().parse_args(argv)
+    source = _bundled_skill()
+    if args.command == "path":
+        print(source)
+        return 0
+    if args.target is not None:
+        skills_dir = args.target.expanduser()
+    elif args.project:
+        skills_dir = Path.cwd() / ".claude" / "skills"
+    else:
+        skills_dir = Path.home() / ".claude" / "skills"
+    destination = skills_dir / SKILL_NAME
+    if destination.exists() and not args.force:
+        raise ValueError(
+            f"skill already installed at {destination}; use --force to overwrite"
+        )
+    destination.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for item in source.iterdir():
+        if item.is_file() and item.name.endswith(".md"):
+            (destination / item.name).write_bytes(item.read_bytes())
+            copied += 1
+    if copied == 0:
+        raise RuntimeError("bundled skill files are missing from this installation")
+    print(f"Installed demetrapy skill: {destination}")
+    return 0
+
+
 def _run_check(argv: Sequence[str]) -> int:
     parser = argparse.ArgumentParser(
         prog="demetrapy check",
@@ -144,6 +209,8 @@ def run(argv: Sequence[str] | None = None) -> int:
             return _run_validate(arguments[1:])
         if arguments[:1] == ["init-config"]:
             return _run_init_config(arguments[1:])
+        if arguments[:1] == ["skill"]:
+            return _run_skill(arguments[1:])
 
         args = _parser().parse_args(arguments)
         if args.input and args.data:

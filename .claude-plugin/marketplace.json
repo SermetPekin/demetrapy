@@ -1,0 +1,26 @@
+{
+  "name": "demetrapy",
+  "owner": {
+    "name": "Sermet Pekin"
+  },
+  "metadata": {
+    "description": "Agent skills for demetrapy: JDemetra+ TRAMO/SEATS and X13 seasonal adjustment from Python."
+  },
+  "plugins": [
+    {
+      "name": "demetrapy",
+      "source": "./src/demetrapy",
+      "description": "Teaches AI agents to seasonally adjust time series with demetrapy (JDemetra+ TRAMO/SEATS and X13) from pandas, CSV, or the command line.",
+      "version": "0.3.10",
+      "author": {
+        "name": "Sermet Pekin"
+      },
+      "homepage": "https://demetrapy.readthedocs.io/",
+      "repository": "https://github.com/SermetPekin/demetrapy",
+      "license": "GPL-3.0-or-later",
+      "keywords": ["seasonal-adjustment", "jdemetra", "tramo-seats", "x13", "time-series"],
+      "category": "data-science",
+      "strict": false
+    }
+  ]
+}

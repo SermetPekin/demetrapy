@@ -244,6 +244,30 @@ From the dashboard you can:
 Ready-to-upload files are available in the
 [dashboard example directory](https://github.com/SermetPekin/demetrapy/blob/main/examples/dashboard/README.md).
 
+## Use with AI Coding Agents
+
+`demetrapy` ships an [Agent Skill](https://agentskills.io/) that teaches AI
+coding agents (Claude Code, Claude.ai, and other tools that support the
+`SKILL.md` format) how to use this package correctly.
+
+Install it from the package:
+
+```bash
+demetrapy skill install            # ~/.claude/skills (all projects)
+demetrapy skill install --project  # ./.claude/skills (this project only)
+demetrapy skill install --target ~/.agents/skills   # any skills directory
+```
+
+Or install it as a Claude Code plugin:
+
+```text
+/plugin marketplace add SermetPekin/demetrapy
+/plugin install demetrapy@demetrapy
+```
+
+The skill source is in
+[src/demetrapy/skills/demetrapy](https://github.com/SermetPekin/demetrapy/blob/main/src/demetrapy/skills/demetrapy/SKILL.md).
+
 ## Citation
 
 If you use `demetrapy` in your work, please cite:
